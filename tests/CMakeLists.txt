@@ -2,6 +2,7 @@ include(CTest)
 
 set(UNIT_TESTS
     test_value
+    test_labelled_mapping
 )
 
 foreach(TEST ${UNIT_TESTS})
