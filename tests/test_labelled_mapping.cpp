@@ -26,10 +26,10 @@
  *  @brief Verify mappings carrying argument and result variable spaces.
  */
 
-#include "ariadne-labelled.hpp"
 #include "function/taylor_function.hpp"
 #include "symbolic/space.hpp"
 
+#include "ariadne-labelled.hpp"
 #include "ariadne-testing.hpp"
 
 using namespace Ariadne;
