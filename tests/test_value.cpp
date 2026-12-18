@@ -26,6 +26,7 @@
  *  @brief Verify the representation-independent labelled-value prototype.
  */
 
+#include <sstream>
 #include <string>
 #include <utility>
 
@@ -81,10 +82,18 @@ class TestLabelledValue : public Ariadne::Testing::ContextFixture {
         ARIADNE_TESTING_EXPECT_EQUAL(value.labels().second, RealSpace({y}));
     }
 
-    Void test_labelled_printing() {
-        const RealVariable x("x");
-        const Labelled labelled(RealSpace({x}));
-        ARIADNE_TESTING_NOTE(labelled);
+    Void test_labelled_space_and_printing() {
+        const RealVariable x("x"), y("y");
+        const RealSpace space({y, x});
+        const Set<RealVariable> variables{x, y};
+        const Labelled labelled(space);
+
+        ARIADNE_TESTING_PROVE(labelled.variables() == variables);
+        ARIADNE_TESTING_EXPECT_EQUAL(labelled.space(), space);
+        std::ostringstream actual, expected;
+        actual << labelled;
+        expected << space;
+        ARIADNE_TESTING_EXPECT_EQUAL(actual.str(), expected.str());
     }
 };
 
@@ -93,6 +102,6 @@ int main(int argc, char** argv) {
     ARIADNE_TESTING_ADD_TEST(TestLabelledValue, test_named_coordinates);
     ARIADNE_TESTING_ADD_TEST(TestLabelledValue, test_dimension_validation);
     ARIADNE_TESTING_ADD_TEST(TestLabelledValue, test_arbitrary_metadata);
-    ARIADNE_TESTING_ADD_TEST(TestLabelledValue, test_labelled_printing);
+    ARIADNE_TESTING_ADD_TEST(TestLabelledValue, test_labelled_space_and_printing);
     return Ariadne::Testing::run_suite(ariadne_test_suite, argc, argv);
 }
