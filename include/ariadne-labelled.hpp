@@ -31,6 +31,7 @@
 
 #include "labelled/labelled.hpp"
 #include "labelled/labelled_mapping.hpp"
+#include "labelled/labelled_set.hpp"
 #include "labelled/value.hpp"
 
 #endif

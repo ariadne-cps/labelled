@@ -3,6 +3,7 @@ include(CTest)
 set(UNIT_TESTS
     test_value
     test_labelled_mapping
+    test_labelled_set
 )
 
 foreach(TEST ${UNIT_TESTS})

@@ -26,16 +26,23 @@
  *  @brief Export labelled types and operations to Python.
  */
 
+#include "labelled/labelled_set.hpp"
 #include "pybind11.hpp"
 
-void export_labelled(pybind11::module& module);
+#include "function-utilities.hpp"
+
+using namespace Ariadne;
 
 void labelled_submodule(pybind11::module& module) {
-    export_labelled(module);
-}
+    using LabelledRealBox = LabelledBox<RealInterval>;
+    pybind11::class_<LabelledRealBox> labelled_real_box_class(module, "LabelledRealBox");
+    labelled_real_box_class.def(pybind11::init<RealSpace, RealBox>());
+    labelled_real_box_class.def("dimension", &LabelledRealBox::dimension);
+    labelled_real_box_class.def("__str__", &__cstr__<LabelledRealBox>);
+    labelled_real_box_class.def("__repr__", &__cstr__<LabelledRealBox>);
 
-void export_labelled(pybind11::module& module) {
-    // The labelled graphics and set adapters now live in the Drawing module;
-    // the labelled core is header-only and has no Python-visible classes here.
-    (void)module;
+    using LabelledFloatDPUpperBox = LabelledBox<FloatDPUpperInterval>;
+    pybind11::class_<LabelledFloatDPUpperBox> labelled_floatdp_upper_box_class(module, "LabelledFloatDPUpperBox");
+    labelled_floatdp_upper_box_class.def("__getitem__", &LabelledFloatDPUpperBox::operator[]);
+    labelled_floatdp_upper_box_class.def("__str__", &__cstr__<LabelledFloatDPUpperBox>);
 }
