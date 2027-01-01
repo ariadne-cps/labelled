@@ -29,7 +29,7 @@
 #include "labelled/labelled_set.hpp"
 #include "pybind11.hpp"
 
-#include "function-utilities.hpp"
+#include "algebra-utilities.hpp"
 
 using namespace Ariadne;
 
